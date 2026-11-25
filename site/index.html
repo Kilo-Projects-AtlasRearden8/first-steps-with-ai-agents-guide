@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Steps with AI Agents &amp; MCP — Asdale Dynamics, LLC</title>
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #4b5563;
+    --line: #e5e7eb;
+    --bg: #ffffff;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --border-radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+  header {
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 32px;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+  }
+  header .subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+  }
+  header .credit {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  h2 { font-size: 24px; margin-top: 36px; margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 18px; margin-top: 24px; margin-bottom: 8px; }
+  p { margin: 0 0 14px 0; }
+  ul, ol { margin: 8px 0 16px 0; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    background: var(--accent-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #1d4ed8;
+  }
+  pre {
+    background: #f3f4f6;
+    padding: 16px;
+    border-radius: var(--border-radius);
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  pre code {
+    background: transparent;
+    padding: 0;
+    color: var(--ink);
+    font-size: 13px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 14px;
+  }
+  th { background: #f9fafb; font-weight: 600; }
+  .card {
+    background: var(--accent-bg);
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin: 16px 0;
+  }
+  .note {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    padding: 14px;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .flowchart-wrap {
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin: 24px 0;
+    text-align: center;
+    background: #fafafa;
+  }
+  .flowchart-wrap h2 { border: none; margin-top: 0; }
+  .flowchart-svg { max-width: 100%; height: auto; }
+  .print-only { display: none; }
+  nav {
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    background: #f9fafb;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--line);
+  }
+  nav a {
+    color: var(--accent);
+    text-decoration: none;
+    margin-right: 16px;
+    font-size: 14px;
+  }
+  nav a:hover { text-decoration: underline; }
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  /* Print styles */
+  @media print {
+    body { background: white; color: black; font-size: 11pt; }
+    .container { max-width: 100%; padding: 0 10px; }
+    header, nav, footer { display: none; }
+    .print-only { display: block; }
+    .no-print { display: none !important; }
+    h2 { border-bottom: 1px solid #000; page-break-after: avoid; }
+    .card, .note { border: 1px solid #000; background: white !important; color: black !important; }
+    .card code, .note code { background: #eee; color: black; }
+    pre { border: 1px solid #000; background: white; }
+    .flowchart-wrap { border: 2px solid #000; page-break-inside: avoid; }
+    a { color: black; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container no-print">
+  <header>
+    <h1>First Steps with AI Agents &amp; MCP</h1>
+    <p class="subtitle">A beginner's manual on what agents do, how tools connect, and running your first local agent.</p>
+    <p class="credit">Plain English, step by step, printable flowchart included.<br>
+    Credit: <strong>Asdale Dynamics, LLC</strong> &mdash; beginner-friendly AI education, books, and guides.<br>
+    Learn more at dylanasdale.github.io</p>
+  </header>
+
+  <nav>
+    <strong>Contents:</strong>
+    <a href="#what-agents-do">What agents do</a>
+    <a href="#how-tools-connect">How tools connect (MCP)</a>
+    <a href="#your-first-local-agent">Your first local agent</a>
+    <a href="#flowchart">Printable flowchart</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <section id="what-agents-do">
+    <h2>1. What Agents Do</h2>
+    <p>An AI agent is an AI assistant that can <strong>take action</strong> on your behalf &mdash; not just chat, but actually do things.</p>
+    <p>Think of it like the difference between a cookbook and a chef:</p>
+    <ul>
+      <li>A <strong>chatbot</strong> is like a cookbook. It gives recipes and answers. It talks, but it doesn't cook.</li>
+      <li>An <strong>agent</strong> is like a chef. It reads the recipe, gathers ingredients, turns on the stove, and cooks the meal for you.</li>
+    </ul>
+    <div class="card">
+      <strong>The core loop:</strong> <em>Plan &rarr; Act &rarr; Observe &rarr; Repeat.</em><br>
+      1. <strong>Plan</strong> &mdash; figure out what steps are needed.<br>
+      2. <strong>Act</strong> &mdash; use tools to do those steps.<br>
+      3. <strong>Observe</strong> &mdash; look at the result and decide what's next.<br>
+      4. <strong>Repeat</strong> &mdash; keep going until the task is done, or ask you for help.
+    </div>
+    <p><strong>Example:</strong> You say: <em>"Find the cheapest flight from Indianapolis to Chicago next Tuesday, then put it on my calendar."</em> An agent can search flights, compare prices, book the cheapest one, and add it to your calendar &mdash; then tell you it's done.</p>
+    <div class="note"><strong>Agents are not magic.</strong> They can make mistakes and need your oversight, especially for money, health, or important decisions. Agents never give medical advice.</div>
+    <table>
+      <tr><th>Term</th><th>What it means</th></tr>
+      <tr><td>AI assistant / chatbot</td><td>Answers questions and chats. May or may not use tools.</td></tr>
+      <tr><td>AI agent</td><td>Plans and carries out multi-step tasks using tools.</td></tr>
+      <tr><td>Bot</td><td>Usually a simple, single-purpose automated script.</td></tr>
+    </table>
+  </section>
+
+  <section id="how-tools-connect">
+    <h2>2. How Tools Connect (MCP)</h2>
+    <p>Before an agent can send an email or search the web, it needs a way to talk to those tools. Every app has its own way of working. If an agent wanted to use ten tools, its creator would need ten custom connectors &mdash; slow and fragile.</p>
+    <p><strong>MCP</strong> stands for <strong>Model Context Protocol</strong>. Think of it like a universal plug.</p>
+    <table>
+      <tr><th>Real world</th><th>MCP world</th></tr>
+      <tr><td>Wall outlet</td><td>Agent (the AI)</td></tr>
+      <tr><td>Lamp, toaster, charger</td><td>Tool (email, web search, calendar)</td></tr>
+      <tr><td>Standard plug shape</td><td>MCP</td></tr>
+      <tr><td>Electricity</td><td>Information and actions</td></tr>
+    </table>
+    <p>With MCP, one standard connects many devices. The agent asks a tool: <em>"What can you do?"</em> The tool lists its capabilities. The agent picks one and says: <em>"Please do this."</em></p>
+    <p><strong>Example:</strong> You tell your agent: <em>"Summarize the notes in my Meetings folder."</em> The agent connects to an MCP file tool, lists the files, reads the latest notes, and summarizes them for you.</p>
+    <p>MCP tools can run <strong>locally</strong> on your own computer (best for privacy) or <strong>remotely</strong> on a server. We recommend starting local.</p>
+    <div class="note"><strong>MCP vs. API:</strong> APIs are how programs talk in general. MCP is specifically designed for AI agents to discover and use tools safely &mdash; an API for AI agents.</div>
+    <div class="note"><strong>Safety first:</strong> Only connect tools you trust. Review what an agent plans to do before it acts, especially with email, money, or files.</div>
+  </section>
+
+  <section id="your-first-local-agent">
+    <h2>3. Your First Local Agent</h2>
+    <p>Run a tiny agent on your own computer. No API keys, no cloud accounts, nothing leaves your machine.</p>
+    <p><strong>Prerequisite:</strong> Python installed (<code>python3 --version</code>).</p>
+    <h3>Step 1 &mdash; Create a folder</h3>
+    <pre><code>mkdir my-first-agent
+cd my-first-agent</code></pre>
+    <h3>Step 2 &mdash; Save agent.py</h3>
+    <p>Save the following as <code>agent.py</code> in that folder:</p>
+    <pre><code>#!/usr/bin/env python3
+import json, os, re
+
+TASKS_FILE = "tasks.json"
+
+def load_tasks():
+    if not os.path.exists(TASKS_FILE):
+        return []
+    with open(TASKS_FILE, "r") as f:
+        return json.load(f)
+
+def save_tasks(tasks):
+    with open(TASKS_FILE, "w") as f:
+        json.dump(tasks, f, indent=2)
+
+def list_tools():
+    return [
+        {"name": "list_tasks", "description": "Show all tasks and status"},
+        {"name": "mark_done", "description": "Mark a task as done by number"},
+        {"name": "add_task", "description": "Add a new task"},
+    ]
+
+def call_tool(name, args, tasks):
+    if name == "list_tasks":
+        if not tasks:
+            return "No tasks yet.", tasks
+        lines = [f"{i}. {'[x]' if t.get('done') else '[ ]'} {t['text']}" for i, t in enumerate(tasks, 1)]
+        return "\n".join(lines), tasks
+    if name == "mark_done":
+        n = args.get("number")
+        if n is None or n < 1 or n > len(tasks):
+            return f"Couldn't find task #{n}.", tasks
+        tasks[n - 1]["done"] = True
+        save_tasks(tasks)
+        return f"Marked task #{n} as done: {tasks[n - 1]['text']}", tasks
+    if name == "add_task":
+        text = args.get("text", "").strip()
+        if not text:
+            return "Task text is empty.", tasks
+        tasks.append({"text": text, "done": False})
+        save_tasks(tasks)
+        return f"Added task: {text}", tasks
+    return f"Unknown tool: {name}", tasks
+
+def run_agent(user_request, tasks):
+    print(f"You asked: {user_request}\n")
+    print("Available tools:")
+    for t in list_tools():
+        print(f"  - {t['name']}: {t['description']}")
+    print()
+    req = user_request.lower()
+    step = 0
+    while step < 5:
+        step += 1
+        print(f"--- Step {step} ---")
+        if "add" in req or "new task" in req:
+            text = user_request
+            for w in ["add", "new task"]:
+                text = text.replace(w, "", 1)
+            result, tasks = call_tool("add_task", {"text": text.strip(" :.-")}, tasks)
+        elif "done" in req or "finish" in req or "complete" in req:
+            m = re.search(r"#?(\d+)", user_request)
+            n = int(m.group(1)) if m else None
+            result, tasks = call_tool("mark_done", {"number": n} if n else {}, tasks)
+        elif "list" in req or "show" in req or "status" in req:
+            result, tasks = call_tool("list_tasks", {}, tasks)
+        else:
+            print("Try: list tasks, add a task, or mark task #1 done.")
+            break
+        print(result + "\n")
+        break
+    print("Agent finished.")
+    return tasks
+
+def main():
+    if not os.path.exists(TASKS_FILE):
+        save_tasks([{"text": "Read the MCP guide", "done": False},
+                    {"text": "Run your first local agent", "done": False}])
+    tasks = load_tasks()
+    print("Welcome to your first local agent!")
+    print("=" * 40)
+    result, _ = call_tool("list_tasks", {}, tasks)
+    print(result + "\n")
+    while True:
+        u = input("What would you like to do? (or 'quit'): ").strip()
+        if u.lower() in ("quit", "exit", "q"):
+            print("Goodbye!"); break
+        if not u: continue
+        tasks = run_agent(u, tasks)
+        print()
+
+if __name__ == "__main__":
+    main()</code></pre>
+    <h3>Step 3 &mdash; Run it</h3>
+    <pre><code>python3 agent.py</code></pre>
+    <p>Try: <code>list tasks</code>, <code>add task buy groceries</code>, <code>mark task #1 done</code>, <code>quit</code>.</p>
+    <p>This demonstrates the same pattern real agents use: discoverable tools, named tool calls, plan &rarr; act &rarr; observe, and saved state.</p>
+  </section>
+
+  <section id="flowchart">
+    <h2>4. Printable Flowchart: How an Agent Works</h2>
+    <div class="flowchart-wrap">
+      <h2>Agent Loop (Plan &rarr; Act &rarr; Observe)</h2>
+      <svg class="flowchart-svg" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flowchart-title">
+        <title id="flowchart-title">Agent loop flowchart</title>
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+          </marker>
+        </defs>
+        <!-- You (user) -->
+        <rect x="20" y="170" width="150" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="95" y="198" text-anchor="middle" font-size="14" fill="#1f2937">You (user)</text>
+        <text x="95" y="216" text-anchor="middle" font-size="12" fill="#4b5563">sends a request</text>
+        <!-- Agent -->
+        <rect x="275" y="30" width="150" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <text x="350" y="56" text-anchor="middle" font-size="15" font-weight="600" fill="#1e40af">AI Agent</text>
+        <text x="350" y="74" text-anchor="middle" font-size="12" fill="#1f2937">Plan &rarr; Act &rarr; Observe</text>
+        <!-- Tool / MCP -->
+        <rect x="530" y="170" width="150" height="50" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="605" y="198" text-anchor="middle" font-size="14" fill="#065f46">Tool (MCP)</text>
+        <text x="605" y="216" text-anchor="middle" font-size="12" fill="#065f46">email / web / files</text>
+        <!-- Result back -->
+        <text x="95" y="280" text-anchor="middle" font-size="13" fill="#4b5563">result shown back to you</text>
+        <!-- Arrows -->
+        <line x1="170" y1="195" x2="275" y2="60" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <line x1="425" y1="60" x2="530" y2="195" stroke="#059669" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <line x1="425" y1="90" x2="530" y2="195" stroke="#059669" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <line x1="530" y1="220" x2="275" y2="220" stroke="#4b5569" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <text x="200" y="45" text-anchor="middle" font-size="12" fill="#1e40af" font-weight="600">request</text>
+        <text x="478" y="120" text-anchor="middle" font-size="12" fill="#065f46" font-weight="600">tool call</text>
+        <text x="402" y="230" text-anchor="middle" font-size="12" fill="#4b5563" font-weight="600">result</text>
+        <!-- Loop note -->
+        <rect x="275" y="320" width="150" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="350" y="346" text-anchor="middle" font-size="13" font-weight="600" fill="#92400e">Repeat until done</text>
+        <text x="350" y="364" text-anchor="middle" font-size="12" fill="#92400e">or ask for help</text>
+        <line x1="350" y1="220" x2="350" y2="320" stroke="#d97706" stroke-width="2" marker-end="url(#arrowhead)"/>
+      </svg>
+      <p class="print-only" style="margin-top:12px; font-size:12px; color:#4b5563;">Designed to print on a single page.</p>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <h2>5. Glossary</h2>
+    <table>
+      <tr><th>Term</th><th>Plain-English meaning</th></tr>
+      <tr><td>Agent</td><td>An AI assistant that can take action on your behalf.</td></tr>
+      <tr><td>Tool</td><td>A capability an agent can use (search, email, files, calendar).</td></tr>
+      <tr><td>MCP</td><td>Model Context Protocol &mdash; a standard way for agents to connect to tools.</td></tr>
+      <tr><td>Host</td><td>The program running the AI agent.</td></tr>
+      <tr><td>Server</td><td>An MCP tool offering a specific capability.</td></tr>
+      <tr><td>Plan &rarr; Act &rarr; Observe</td><td>The core loop of an agent.</td></tr>
+      <tr><td>Local-first</td><td>Running on your own computer so data stays with you.</td></tr>
+      <tr><td>API</td><td>A general way for programs to talk to each other.</td></tr>
+      <tr><td>LLM</td><td>Large Language Model &mdash; the AI behind chatbots and agents.</td></tr>
+    </table>
+  </section>
+
+  <section id="faq">
+    <h2>6. Frequently Asked Questions</h2>
+    <p><strong>Do I need to know how to code?</strong> No. This is written for beginners. The example script is ready to run.</p>
+    <p><strong>Do I need an API key?</strong> Not to get started. The local agent runs offline with no key.</p>
+    <p><strong>Is my data private?</strong> Yes &mdash; if you use local tools. Everything stays on your computer.</p>
+    <p><strong>Can an agent make mistakes?</strong> Yes. Always review what an agent does before it takes important actions.</p>
+    <p><strong>Is this medical advice?</strong> No. Health info is general only. Consult a qualified healthcare professional.</p>
+  </section>
+
+  <footer>
+    <p><strong>Credit:</strong> Published by <strong>Asdale Dynamics, LLC</strong> &mdash; beginner-friendly AI education, books, and guides.<br>
+    Founded by Dylan Asdale, registered nurse turned AI author (Indiana, formed October 2026).<br>
+    Learn more at dylanasdale.github.io</p>
+    <p>License: MIT. Copyright (c) 2026 Asdale Dynamics, LLC.</p>
+  </footer>
+</div>
+
+</body>
+</html>
